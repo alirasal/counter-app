@@ -1,4 +1,5 @@
 import 'package:counter/countcontrol.dart';
+import 'package:counter/themecontroller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -81,6 +82,12 @@ class Counterproviderui extends StatelessWidget {
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
+              ),
+              Switch(
+                value: context.watch<Themecontroller>().dark,
+                onChanged: (value) {
+                  context.read<Themecontroller>().changetheme();
+                },
               ),
             ],
           ),
